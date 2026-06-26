@@ -7,15 +7,12 @@ const ENRICH_IMAGES = {
   support: 'assets/lifestyle-support.jpg',
   community: 'assets/lifestyle-community.jpg',
   smarthome: 'assets/lifestyle-smarthome.jpg',
-  propHorizon: 'assets/prop-horizon.jpg',
-  propParkview: 'assets/prop-parkview.jpg',
-  propBanksia: 'assets/prop-banksia.jpg',
-  propCoastal: 'assets/prop-coastal.jpg',
-  propRiverside: 'assets/prop-riverside.jpg',
-  propSunrise: 'assets/prop-sunrise.jpg',
+  exterior: 'assets/property-exterior.jpg',
   kitchen: 'assets/property-kitchen.jpg',
   living: 'assets/property-living.jpg',
   bedroom: 'assets/property-bedroom.jpg',
+  bathroom2: 'assets/property-bathroom2.jpg',
+  floorplan: 'assets/property-floorplan.jpg',
 };
 
 function enrichPageKey() {
@@ -32,9 +29,9 @@ function renderEnrichedContent() {
     const slug = key.replace(/^property-/, '').replace(/\.html$/, '');
     html = renderPropertyEnrichment(slug);
   }
-  const skipGallery = new Set(['index.html', 'resources.html', 'sda-properties.html']);
+  const skipGallery = new Set(['index.html', 'resources.html', 'sda-properties.html', 'locations.html']);
   let output = html || '';
-  if (!skipGallery.has(key)) output += globalImageGalleryDefault(key);
+  if (!skipGallery.has(key) && !key.startsWith('property-')) output += globalImageGalleryDefault(key);
   if (!output) return;
   el.innerHTML = output;
   if (typeof initReveal === 'function') initReveal();
@@ -42,10 +39,10 @@ function renderEnrichedContent() {
 
 function globalImageGalleryDefault(pageKey) {
   const sets = [
-    [ENRICH_IMAGES.hero, ENRICH_IMAGES.kitchen, ENRICH_IMAGES.bathroom, ENRICH_IMAGES.bedroom, ENRICH_IMAGES.living, ENRICH_IMAGES.participant],
-    [ENRICH_IMAGES.propHorizon, ENRICH_IMAGES.propParkview, ENRICH_IMAGES.interior, ENRICH_IMAGES.support, ENRICH_IMAGES.community, ENRICH_IMAGES.smarthome],
-    [ENRICH_IMAGES.propCoastal, ENRICH_IMAGES.propRiverside, ENRICH_IMAGES.propSunrise, ENRICH_IMAGES.bathroom, ENRICH_IMAGES.participant, ENRICH_IMAGES.hero],
-    [ENRICH_IMAGES.propBanksia, ENRICH_IMAGES.community, ENRICH_IMAGES.kitchen, ENRICH_IMAGES.living, ENRICH_IMAGES.interior, ENRICH_IMAGES.support],
+    [ENRICH_IMAGES.exterior, ENRICH_IMAGES.kitchen, ENRICH_IMAGES.bathroom2, ENRICH_IMAGES.bedroom, ENRICH_IMAGES.living, ENRICH_IMAGES.participant],
+    [ENRICH_IMAGES.hero, ENRICH_IMAGES.interior, ENRICH_IMAGES.bathroom, ENRICH_IMAGES.support, ENRICH_IMAGES.community, ENRICH_IMAGES.smarthome],
+    [ENRICH_IMAGES.living, ENRICH_IMAGES.kitchen, ENRICH_IMAGES.bedroom, ENRICH_IMAGES.bathroom2, ENRICH_IMAGES.exterior, ENRICH_IMAGES.smarthome],
+    [ENRICH_IMAGES.participant, ENRICH_IMAGES.support, ENRICH_IMAGES.community, ENRICH_IMAGES.floorplan, ENRICH_IMAGES.interior, ENRICH_IMAGES.hero],
   ];
   const idx = pageKey.split('').reduce((a, c) => a + c.charCodeAt(0), 0) % sets.length;
   const labels = ['Exterior', 'Kitchen', 'Bathroom', 'Bedroom', 'Living', 'Community'];
@@ -74,8 +71,8 @@ function globalImageGalleryDefault(pageKey) {
 function renderPropertyEnrichment(slug) {
   const p = getProperty(slug);
   if (!p) return '';
-  const hero = p.gallery?.[0]?.src || ENRICH_IMAGES.interior;
-  const imgs = (p.gallery || []).slice(0, 4);
+  const sideImg = p.gallery?.[1]?.src || ENRICH_IMAGES.living;
+  const imgs = (p.gallery || []).slice(1, 5);
   const nearby = (p.nearby || []).slice(0, 4);
   return `
     <section class="py-20 md:py-28 bg-surface border-t border-border">
@@ -90,7 +87,7 @@ function renderPropertyEnrichment(slug) {
           </ul>
         </div>
         <div class="reveal" data-delay="100">
-          <img src="${hero}" alt="${p.name} — ${p.category} SDA in ${p.suburb}" loading="lazy" class="rounded-2xl shadow-elegant w-full aspect-[4/3] object-cover" />
+          <img src="${sideImg}" alt="${p.name} — ${p.category} SDA in ${p.suburb}" loading="lazy" class="rounded-2xl shadow-elegant w-full aspect-[4/3] object-cover" />
         </div>
       </div>
     </section>
@@ -101,7 +98,7 @@ function renderPropertyEnrichment(slug) {
           <h2 class="mt-3 text-3xl md:text-4xl font-bold">Every room designed for daily life.</h2>
         </div>
         <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          ${imgs.map((g, i) => `
+          ${imgs.filter((g) => g.type !== 'video').map((g, i) => `
           <figure class="reveal rounded-2xl overflow-hidden border border-border group" ${i ? `data-delay="${i * 60}"` : ''}>
             <img src="${g.src}" alt="${g.alt}" loading="lazy" class="aspect-[4/5] w-full object-cover group-hover:scale-105 transition duration-500" />
             <figcaption class="p-4 bg-card text-sm font-semibold">${g.caption || g.alt}</figcaption>
@@ -245,7 +242,7 @@ const ENRICHMENTS = {
         </div>
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           <article class="reveal relative rounded-2xl overflow-hidden border border-border min-h-[220px] group">
-            <img src="${ENRICH_IMAGES.propHorizon}" alt="High Physical Support SDA villa" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+            <img src="${ENRICH_IMAGES.bedroom}" alt="High Physical Support SDA bedroom" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
             <div class="absolute inset-0 bg-gradient-to-t from-primary-deep/95 via-primary-deep/50 to-transparent"></div>
             <div class="relative p-5 mt-auto flex flex-col justify-end h-full min-h-[220px] text-white">
               <span class="text-[10px] font-bold tracking-widest text-accent">CATEGORY</span>
@@ -253,7 +250,7 @@ const ENRICHMENTS = {
             </div>
           </article>
           <article class="reveal relative rounded-2xl overflow-hidden border border-border min-h-[220px] group" data-delay="60">
-            <img src="${ENRICH_IMAGES.propParkview}" alt="Fully Accessible SDA apartment building" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+            <img src="${ENRICH_IMAGES.kitchen}" alt="Fully Accessible SDA kitchen" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
             <div class="absolute inset-0 bg-gradient-to-t from-primary-deep/95 via-primary-deep/50 to-transparent"></div>
             <div class="relative p-5 flex flex-col justify-end h-full min-h-[220px] text-white">
               <span class="text-[10px] font-bold tracking-widest text-accent">CATEGORY</span>
@@ -261,7 +258,7 @@ const ENRICHMENTS = {
             </div>
           </article>
           <article class="reveal relative rounded-2xl overflow-hidden border border-border min-h-[220px] group" data-delay="120">
-            <img src="${ENRICH_IMAGES.propBanksia}" alt="Improved Liveability SDA home" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+            <img src="${ENRICH_IMAGES.living}" alt="Improved Liveability SDA living area" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
             <div class="absolute inset-0 bg-gradient-to-t from-primary-deep/95 via-primary-deep/50 to-transparent"></div>
             <div class="relative p-5 flex flex-col justify-end h-full min-h-[220px] text-white">
               <span class="text-[10px] font-bold tracking-widest text-accent">CATEGORY</span>
@@ -269,7 +266,7 @@ const ENRICHMENTS = {
             </div>
           </article>
           <article class="reveal relative rounded-2xl overflow-hidden border border-border min-h-[220px] group" data-delay="180">
-            <img src="${ENRICH_IMAGES.propCoastal}" alt="Robust SDA townhouse" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+            <img src="${ENRICH_IMAGES.exterior}" alt="Robust SDA home exterior" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
             <div class="absolute inset-0 bg-gradient-to-t from-primary-deep/95 via-primary-deep/50 to-transparent"></div>
             <div class="relative p-5 flex flex-col justify-end h-full min-h-[220px] text-white">
               <span class="text-[10px] font-bold tracking-widest text-accent">CATEGORY</span>
@@ -284,38 +281,18 @@ const ENRICHMENTS = {
     <section class="py-20 md:py-28 bg-surface">
       <div class="container-x">
         <div class="max-w-2xl reveal">
-          <span class="text-xs font-bold tracking-[0.2em] text-accent">OUR PORTFOLIO</span>
-          <h2 class="mt-3 text-3xl md:text-4xl font-bold">SDA homes where participants want to live.</h2>
-          <p class="mt-4 text-muted-foreground leading-relaxed">From Melbourne's west to Perth's river suburbs — purpose-built homes in connected communities, not isolated pockets.</p>
+          <span class="text-xs font-bold tracking-[0.2em] text-accent">OUR PROPERTY</span>
+          <h2 class="mt-3 text-3xl md:text-4xl font-bold">SDA home in Seven Hills, NSW.</h2>
+          <p class="mt-4 text-muted-foreground leading-relaxed">Indus Ability currently offers one purpose-built Specialist Disability Accommodation home at 136 Ellam Drive, Seven Hills — in a connected Western Sydney neighbourhood.</p>
         </div>
-        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <a href="property-horizon-villa-melbourne-west.html" class="reveal group rounded-2xl overflow-hidden border border-border bg-card hover:shadow-card transition">
-            <img src="${ENRICH_IMAGES.propHorizon}" alt="Horizon Villa — High Physical Support SDA in Point Cook VIC" loading="lazy" class="aspect-[16/10] w-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="p-5"><span class="text-xs font-bold text-accent">VIC</span><h3 class="mt-1 font-bold">Horizon Villa</h3><p class="text-sm text-muted-foreground">Point Cook · High Physical Support</p></div>
-          </a>
-          <a href="property-parkview-apartments-parramatta.html" class="reveal group rounded-2xl overflow-hidden border border-border bg-card hover:shadow-card transition" data-delay="60">
-            <img src="${ENRICH_IMAGES.propParkview}" alt="Parkview Apartments — Fully Accessible SDA in Parramatta NSW" loading="lazy" class="aspect-[16/10] w-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="p-5"><span class="text-xs font-bold text-accent">NSW</span><h3 class="mt-1 font-bold">Parkview Apartments</h3><p class="text-sm text-muted-foreground">Parramatta · Fully Accessible</p></div>
-          </a>
-          <a href="property-banksia-house-brisbane-north.html" class="reveal group rounded-2xl overflow-hidden border border-border bg-card hover:shadow-card transition" data-delay="120">
-            <img src="${ENRICH_IMAGES.propBanksia}" alt="Banksia House — Robust SDA in Brisbane QLD" loading="lazy" class="aspect-[16/10] w-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="p-5"><span class="text-xs font-bold text-accent">QLD</span><h3 class="mt-1 font-bold">Banksia House</h3><p class="text-sm text-muted-foreground">Chermside · Robust</p></div>
-          </a>
-          <a href="property-coastal-townhouse-adelaide.html" class="reveal group rounded-2xl overflow-hidden border border-border bg-card hover:shadow-card transition" data-delay="180">
-            <img src="${ENRICH_IMAGES.propCoastal}" alt="Coastal Townhouse — SDA near Adelaide SA" loading="lazy" class="aspect-[16/10] w-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="p-5"><span class="text-xs font-bold text-accent">SA</span><h3 class="mt-1 font-bold">Coastal Townhouse</h3><p class="text-sm text-muted-foreground">Glenelg · Fully Accessible</p></div>
-          </a>
-          <a href="property-riverside-residence-perth.html" class="reveal group rounded-2xl overflow-hidden border border-border bg-card hover:shadow-card transition" data-delay="240">
-            <img src="${ENRICH_IMAGES.propRiverside}" alt="Riverside Residence — SDA in Perth WA" loading="lazy" class="aspect-[16/10] w-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="p-5"><span class="text-xs font-bold text-accent">WA</span><h3 class="mt-1 font-bold">Riverside Residence</h3><p class="text-sm text-muted-foreground">Rivervale · High Physical Support</p></div>
-          </a>
-          <a href="property-sunrise-villas-gold-coast.html" class="reveal group rounded-2xl overflow-hidden border border-border bg-card hover:shadow-card transition" data-delay="300">
-            <img src="${ENRICH_IMAGES.propSunrise}" alt="Sunrise Villas — SDA on the Gold Coast QLD" loading="lazy" class="aspect-[16/10] w-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="p-5"><span class="text-xs font-bold text-accent">QLD</span><h3 class="mt-1 font-bold">Sunrise Villas</h3><p class="text-sm text-muted-foreground">Robina · Improved Liveability</p></div>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-3xl">
+          <a href="property-ellam-drive-seven-hills.html" class="reveal group rounded-2xl overflow-hidden border border-border bg-card hover:shadow-card transition sm:col-span-2 lg:col-span-3 max-w-xl">
+            <img src="${ENRICH_IMAGES.bathroom2}" alt="Ellam Drive Residence — accessible bathroom at 136 Ellam Drive, Seven Hills NSW" loading="lazy" class="aspect-[16/10] w-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="p-5"><span class="text-xs font-bold text-accent">NSW</span><h3 class="mt-1 font-bold">Ellam Drive Residence</h3><p class="text-sm text-muted-foreground">136 Ellam Drive, Seven Hills · High Physical Support</p></div>
           </a>
         </div>
         <div class="mt-10 text-center reveal">
-          <a href="sda-properties.html" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground">View all properties →</a>
+          <a href="property-ellam-drive-seven-hills.html" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground">View property details →</a>
         </div>
       </div>
     </section>`,
@@ -358,10 +335,10 @@ const ENRICHMENTS = {
     </section>
     <section class="py-20 md:py-28 bg-surface">
       <div class="container-x grid grid-cols-2 md:grid-cols-4 gap-4">
-        <figure class="reveal rounded-xl overflow-hidden"><img src="${ENRICH_IMAGES.participant}" alt="" loading="lazy" class="aspect-square w-full object-cover" /></figure>
+        <figure class="reveal rounded-xl overflow-hidden"><img src="${ENRICH_IMAGES.bedroom}" alt="" loading="lazy" class="aspect-square w-full object-cover" /></figure>
         <figure class="reveal rounded-xl overflow-hidden" data-delay="40"><img src="${ENRICH_IMAGES.kitchen}" alt="" loading="lazy" class="aspect-square w-full object-cover" /></figure>
-        <figure class="reveal rounded-xl overflow-hidden" data-delay="80"><img src="${ENRICH_IMAGES.community}" alt="" loading="lazy" class="aspect-square w-full object-cover" /></figure>
-        <figure class="reveal rounded-xl overflow-hidden" data-delay="120"><img src="${ENRICH_IMAGES.smarthome}" alt="" loading="lazy" class="aspect-square w-full object-cover" /></figure>
+        <figure class="reveal rounded-xl overflow-hidden" data-delay="80"><img src="${ENRICH_IMAGES.smarthome}" alt="" loading="lazy" class="aspect-square w-full object-cover" /></figure>
+        <figure class="reveal rounded-xl overflow-hidden" data-delay="120"><img src="${ENRICH_IMAGES.bathroom2}" alt="" loading="lazy" class="aspect-square w-full object-cover" /></figure>
       </div>
     </section>`,
 
@@ -382,9 +359,9 @@ const ENRICHMENTS = {
     <section class="py-20 md:py-28">
       <div class="container-x">
         <div class="grid md:grid-cols-3 gap-5">
-          <figure class="reveal rounded-2xl overflow-hidden border border-border"><img src="${ENRICH_IMAGES.interior}" alt="SDA design and planning" loading="lazy" class="aspect-[4/3] w-full object-cover" /><figcaption class="p-4 bg-card text-sm font-semibold">Design &amp; allied health input</figcaption></figure>
-          <figure class="reveal rounded-2xl overflow-hidden border border-border" data-delay="80"><img src="${ENRICH_IMAGES.propHorizon}" alt="SDA construction" loading="lazy" class="aspect-[4/3] w-full object-cover" /><figcaption class="p-4 bg-card text-sm font-semibold">Build &amp; certification</figcaption></figure>
-          <figure class="reveal rounded-2xl overflow-hidden border border-border" data-delay="160"><img src="${ENRICH_IMAGES.support}" alt="Move-in and tenancy support" loading="lazy" class="aspect-[4/3] w-full object-cover" /><figcaption class="p-4 bg-card text-sm font-semibold">Match, move &amp; sustain</figcaption></figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-border"><img src="${ENRICH_IMAGES.bedroom}" alt="SDA design and planning" loading="lazy" class="aspect-[4/3] w-full object-cover" /><figcaption class="p-4 bg-card text-sm font-semibold">Design &amp; allied health input</figcaption></figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-border" data-delay="80"><img src="${ENRICH_IMAGES.bathroom2}" alt="SDA construction" loading="lazy" class="aspect-[4/3] w-full object-cover" /><figcaption class="p-4 bg-card text-sm font-semibold">Build &amp; certification</figcaption></figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-border" data-delay="160"><img src="${ENRICH_IMAGES.floorplan}" alt="Move-in and tenancy support" loading="lazy" class="aspect-[4/3] w-full object-cover" /><figcaption class="p-4 bg-card text-sm font-semibold">Match, move &amp; sustain</figcaption></figure>
         </div>
       </div>
     </section>`,
@@ -414,7 +391,7 @@ const ENRICHMENTS = {
           <div class="p-6 bg-card"><h3 class="font-bold text-lg">For SIL providers</h3><p class="mt-2 text-sm text-muted-foreground">Stable, certified housing stock for participants you support — with transparent tenancy terms and reactive maintenance.</p></div>
         </div>
         <div class="reveal rounded-2xl overflow-hidden border border-border" data-delay="80">
-          <img src="${ENRICH_IMAGES.propRiverside}" alt="SDA property for coordinator referrals" loading="lazy" class="w-full aspect-video object-cover" />
+          <img src="${ENRICH_IMAGES.exterior}" alt="SDA property for coordinator referrals" loading="lazy" class="w-full aspect-video object-cover" />
           <div class="p-6 bg-card"><h3 class="font-bold text-lg">For support coordinators</h3><p class="mt-2 text-sm text-muted-foreground">Fast shortlists, real photos, floor plans and a dedicated housing specialist on every referral.</p></div>
         </div>
       </div>
@@ -469,7 +446,7 @@ const ENRICHMENTS = {
             <div class="p-6"><h3 class="font-bold">Your preferences matter</h3><p class="mt-2 text-sm text-muted-foreground">Suburbs, housemates, technology and layout — we match to what you want, not what's convenient.</p></div>
           </div>
           <div class="reveal rounded-2xl border border-border bg-card overflow-hidden" data-delay="80">
-            <img src="${ENRICH_IMAGES.bathroom}" alt="Accessible ensuite bathroom" loading="lazy" class="aspect-video w-full object-cover" />
+            <img src="${ENRICH_IMAGES.bathroom2}" alt="Accessible ensuite bathroom" loading="lazy" class="aspect-video w-full object-cover" />
             <div class="p-6"><h3 class="font-bold">No hidden costs</h3><p class="mt-2 text-sm text-muted-foreground">SDA is NDIS-funded. You pay a Reasonable Rent Contribution — we explain every cost before you sign.</p></div>
           </div>
           <div class="reveal rounded-2xl border border-border bg-card overflow-hidden" data-delay="160">
@@ -504,7 +481,7 @@ const ENRICHMENTS = {
         </div>
         <div class="mt-12 grid md:grid-cols-3 gap-6">
           <div class="reveal rounded-2xl bg-card border border-border p-6">
-            <img src="${ENRICH_IMAGES.propHorizon}" alt="" loading="lazy" class="rounded-xl aspect-video w-full object-cover mb-4" />
+            <img src="${ENRICH_IMAGES.floorplan}" alt="" loading="lazy" class="rounded-xl aspect-video w-full object-cover mb-4" />
             <h3 class="font-bold">Real photos &amp; floor plans</h3>
             <p class="mt-2 text-sm text-muted-foreground">No stock imagery — every property has documentation you can share with participants and families.</p>
           </div>
@@ -527,9 +504,9 @@ const ENRICHMENTS = {
       <div class="container-x">
         <h2 class="text-2xl md:text-3xl font-bold text-center reveal">Trusted by participants, families &amp; coordinators nationwide</h2>
         <div class="mt-10 grid sm:grid-cols-3 gap-4">
-          <figure class="reveal rounded-xl overflow-hidden"><img src="${ENRICH_IMAGES.hero}" alt="SDA home exterior" loading="lazy" class="aspect-[16/10] w-full object-cover" /></figure>
-          <figure class="reveal rounded-xl overflow-hidden" data-delay="60"><img src="${ENRICH_IMAGES.interior}" alt="Accessible interior" loading="lazy" class="aspect-[16/10] w-full object-cover" /></figure>
-          <figure class="reveal rounded-xl overflow-hidden" data-delay="120"><img src="${ENRICH_IMAGES.community}" alt="Community life in SDA" loading="lazy" class="aspect-[16/10] w-full object-cover" /></figure>
+          <figure class="reveal rounded-xl overflow-hidden"><img src="${ENRICH_IMAGES.exterior}" alt="SDA home exterior" loading="lazy" class="aspect-[16/10] w-full object-cover" /></figure>
+          <figure class="reveal rounded-xl overflow-hidden" data-delay="60"><img src="${ENRICH_IMAGES.kitchen}" alt="Accessible kitchen" loading="lazy" class="aspect-[16/10] w-full object-cover" /></figure>
+          <figure class="reveal rounded-xl overflow-hidden" data-delay="120"><img src="${ENRICH_IMAGES.bedroom}" alt="Accessible bedroom" loading="lazy" class="aspect-[16/10] w-full object-cover" /></figure>
         </div>
       </div>
     </section>`,
@@ -569,11 +546,11 @@ const ENRICHMENTS = {
           <h2 class="mt-3 text-3xl md:text-5xl font-bold">Homes built for independence — in pictures.</h2>
         </div>
         <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-          <figure class="reveal col-span-2 row-span-2 rounded-2xl overflow-hidden"><img src="${ENRICH_IMAGES.hero}" alt="Modern SDA home exterior at dusk" loading="lazy" class="w-full h-full min-h-[280px] object-cover" /></figure>
+          <figure class="reveal col-span-2 row-span-2 rounded-2xl overflow-hidden"><img src="${ENRICH_IMAGES.living}" alt="Open plan accessible SDA living area" loading="lazy" class="w-full h-full min-h-[280px] object-cover" /></figure>
           <figure class="reveal rounded-2xl overflow-hidden" data-delay="60"><img src="${ENRICH_IMAGES.kitchen}" alt="Accessible kitchen" loading="lazy" class="aspect-square w-full object-cover" /></figure>
-          <figure class="reveal rounded-2xl overflow-hidden" data-delay="120"><img src="${ENRICH_IMAGES.bathroom}" alt="Roll-in shower bathroom" loading="lazy" class="aspect-square w-full object-cover" /></figure>
-          <figure class="reveal rounded-2xl overflow-hidden" data-delay="180"><img src="${ENRICH_IMAGES.participant}" alt="Participant independence" loading="lazy" class="aspect-square w-full object-cover" /></figure>
-          <figure class="reveal rounded-2xl overflow-hidden" data-delay="240"><img src="${ENRICH_IMAGES.community}" alt="Community connection" loading="lazy" class="aspect-square w-full object-cover" /></figure>
+          <figure class="reveal rounded-2xl overflow-hidden" data-delay="120"><img src="${ENRICH_IMAGES.bedroom}" alt="Accessible bedroom" loading="lazy" class="aspect-square w-full object-cover" /></figure>
+          <figure class="reveal rounded-2xl overflow-hidden" data-delay="180"><img src="${ENRICH_IMAGES.bathroom2}" alt="Roll-in shower bathroom" loading="lazy" class="aspect-square w-full object-cover" /></figure>
+          <figure class="reveal rounded-2xl overflow-hidden" data-delay="240"><img src="${ENRICH_IMAGES.floorplan}" alt="SDA floor plan" loading="lazy" class="aspect-square w-full object-cover" /></figure>
         </div>
       </div>
     </section>
@@ -590,7 +567,7 @@ const ENRICHMENTS = {
           </div>
         </div>
         <div class="reveal" data-delay="100">
-          <img src="${ENRICH_IMAGES.interior}" alt="Spacious accessible SDA living area" loading="lazy" class="rounded-2xl shadow-elegant w-full aspect-[4/3] object-cover" />
+          <img src="${ENRICH_IMAGES.smarthome}" alt="Smart accessible bedroom in an SDA home" loading="lazy" class="rounded-2xl shadow-elegant w-full aspect-[4/3] object-cover" />
         </div>
       </div>
     </section>`,
@@ -605,15 +582,15 @@ const ENRICHMENTS = {
         </div>
         <div class="mt-12 grid md:grid-cols-3 gap-6">
           <div class="reveal rounded-2xl overflow-hidden border border-border bg-card">
-            <img src="${ENRICH_IMAGES.propHorizon}" alt="High Physical Support villa Melbourne" loading="lazy" class="aspect-video w-full object-cover" />
+            <img src="${ENRICH_IMAGES.kitchen}" alt="Accessible SDA kitchen — High Physical Support design" loading="lazy" class="aspect-video w-full object-cover" />
             <div class="p-6"><h3 class="font-bold">High Physical Support</h3><p class="mt-2 text-sm text-muted-foreground">Hoists, backup power, fire sprinklers and 1500mm circulation — for participants with the highest physical needs.</p></div>
           </div>
           <div class="reveal rounded-2xl overflow-hidden border border-border bg-card" data-delay="80">
-            <img src="${ENRICH_IMAGES.propParkview}" alt="Fully Accessible apartments Sydney" loading="lazy" class="aspect-video w-full object-cover" />
+            <img src="${ENRICH_IMAGES.bedroom}" alt="Accessible SDA bedroom" loading="lazy" class="aspect-video w-full object-cover" />
             <div class="p-6"><h3 class="font-bold">Fully Accessible</h3><p class="mt-2 text-sm text-muted-foreground">Step-free access, reachable fixtures and robust wet areas — wheelchair-friendly without compromise on design.</p></div>
           </div>
           <div class="reveal rounded-2xl overflow-hidden border border-border bg-card" data-delay="160">
-            <img src="${ENRICH_IMAGES.propSunrise}" alt="Improved Liveability home Gold Coast" loading="lazy" class="aspect-video w-full object-cover" />
+            <img src="${ENRICH_IMAGES.bathroom2}" alt="Accessible SDA bathroom" loading="lazy" class="aspect-video w-full object-cover" />
             <div class="p-6"><h3 class="font-bold">Improved Liveability &amp; Robust</h3><p class="mt-2 text-sm text-muted-foreground">Sensory-friendly finishes or reinforced construction for participants who need environments built to last.</p></div>
           </div>
         </div>
@@ -668,15 +645,15 @@ const ENRICHMENTS = {
           <p class="mt-5 text-muted-foreground leading-relaxed">Policy shifts, enrolment updates and design standard changes ripple through to participants waiting for homes. We publish analysis — not just announcements — so you understand what it means for timelines, funding and choice.</p>
         </div>
         <div class="reveal" data-delay="100">
-          <img src="${ENRICH_IMAGES.hero}" alt="New SDA development" loading="lazy" class="rounded-2xl shadow-elegant w-full aspect-[4/3] object-cover" />
+          <img src="${ENRICH_IMAGES.floorplan}" alt="SDA housing plans and documentation" loading="lazy" class="rounded-2xl shadow-elegant w-full aspect-[4/3] object-cover" />
         </div>
       </div>
     </section>
     <section class="py-20 md:py-28">
       <div class="container-x">
         <div class="grid md:grid-cols-3 gap-5">
-          <figure class="reveal rounded-2xl overflow-hidden border border-border"><img src="${ENRICH_IMAGES.propHorizon}" alt="Melbourne west SDA expansion" loading="lazy" class="aspect-[16/10] w-full object-cover" /><figcaption class="p-4 bg-card text-sm"><strong>Development updates</strong> — new stock and completion dates</figcaption></figure>
-          <figure class="reveal rounded-2xl overflow-hidden border border-border" data-delay="80"><img src="${ENRICH_IMAGES.interior}" alt="Design standard insights" loading="lazy" class="aspect-[16/10] w-full object-cover" /><figcaption class="p-4 bg-card text-sm"><strong>Design insights</strong> — what certification really requires</figcaption></figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-border"><img src="${ENRICH_IMAGES.participant}" alt="SDA development updates" loading="lazy" class="aspect-[16/10] w-full object-cover" /><figcaption class="p-4 bg-card text-sm"><strong>Development updates</strong> — new stock and completion dates</figcaption></figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-border" data-delay="80"><img src="${ENRICH_IMAGES.support}" alt="Design standard insights" loading="lazy" class="aspect-[16/10] w-full object-cover" /><figcaption class="p-4 bg-card text-sm"><strong>Design insights</strong> — what certification really requires</figcaption></figure>
           <figure class="reveal rounded-2xl overflow-hidden border border-border" data-delay="160"><img src="${ENRICH_IMAGES.support}" alt="Participant stories" loading="lazy" class="aspect-[16/10] w-full object-cover" /><figcaption class="p-4 bg-card text-sm"><strong>Participant voices</strong> — move-in stories and outcomes</figcaption></figure>
         </div>
       </div>
@@ -688,7 +665,7 @@ const ENRICHMENTS = {
         <p class="text-center text-muted-foreground reveal mb-8">Try one of these popular pages:</p>
         <div class="grid sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
           <a href="sda-properties.html" class="reveal group rounded-xl overflow-hidden border border-border bg-card hover:shadow-card transition">
-            <img src="${ENRICH_IMAGES.propParkview}" alt="Browse SDA properties" loading="lazy" class="aspect-video w-full object-cover group-hover:scale-105 transition" />
+            <img src="${ENRICH_IMAGES.exterior}" alt="Browse SDA properties" loading="lazy" class="aspect-video w-full object-cover group-hover:scale-105 transition" />
             <div class="p-4 text-sm font-bold">Browse properties</div>
           </a>
           <a href="contact.html" class="reveal group rounded-xl overflow-hidden border border-border bg-card hover:shadow-card transition" data-delay="60">

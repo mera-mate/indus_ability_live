@@ -57,7 +57,7 @@ const RESOURCE_ARTICLES = [
     excerpt: 'A staged approach to a change that should feel like progress, not upheaval.',
     date: '15 Jan 2026',
     readTime: '9 min',
-    image: 'assets/sda-hero.jpg',
+    image: 'assets/property-exterior.jpg',
     href: 'families-carers.html',
   },
   {
@@ -87,7 +87,7 @@ const RESOURCE_ARTICLES = [
     excerpt: 'How occupational therapists document the case for SDA funding.',
     date: '30 Nov 2025',
     readTime: '8 min',
-    image: 'assets/sda-hero.jpg',
+    image: 'assets/property-floorplan.jpg',
     href: 'eligibility.html',
   },
   {
@@ -97,7 +97,7 @@ const RESOURCE_ARTICLES = [
     excerpt: 'Roll-in showers, fixture heights and the small details that matter.',
     date: '10 Nov 2025',
     readTime: '6 min',
-    image: 'assets/sda-bathroom.jpg',
+    image: 'assets/property-bathroom2.jpg',
     href: 'sda-housing.html',
   },
   {

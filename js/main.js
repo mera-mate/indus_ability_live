@@ -36,29 +36,33 @@ function renderHeader() {
     const active = isNavActive(n, page);
     return `<a href="${n.href}" class="nav-link px-3 py-2 text-[13px] font-semibold text-foreground/75 rounded-md hover:text-primary hover:bg-secondary transition-colors${active ? ' active text-primary bg-secondary' : ''}">${n.label}</a>`;
   }).join('');
-  const mobileLinks = NAV.map((n) => `<a href="${n.href}" class="mobile-nav-link px-3 py-3 text-base font-semibold rounded-md hover:bg-secondary">${n.label}</a>`).join('');
+  const mobileLinks = NAV.map((n) => {
+    const active = isNavActive(n, page);
+    return `<a href="${n.href}" class="mobile-nav-link px-3 py-3 text-base font-semibold text-foreground rounded-md hover:bg-secondary hover:text-primary transition-colors${active ? ' bg-secondary text-primary' : ''}">${n.label}</a>`;
+  }).join('');
   el.innerHTML = `
     <header class="site-header-bar">
       <div class="container-x flex items-center justify-between gap-3">
         <a href="index.html" class="flex items-center shrink-0 min-w-0" aria-label="Indus Ability — SDA home">
-          <img src="${asset('assets/logo-header.png')}" alt="Indus Ability — NDIS SDA Provider" class="h-11 w-auto max-w-[9rem] object-contain sm:h-14 sm:max-w-none md:h-16 lg:h-[4.5rem]" width="180" height="155" />
+          <img src="${asset('assets/logo-header.png')}" alt="Indus Ability — NDIS SDA Provider" class="h-14 w-auto max-w-[11rem] object-contain sm:h-16 sm:max-w-none md:h-[4.25rem] lg:h-[4.5rem]" width="180" height="155" />
         </a>
         <nav class="hidden xl:flex items-center gap-0.5" aria-label="Main">${navLinks}</nav>
         <div class="hidden xl:flex items-center gap-3 shrink-0">
           <a href="${sitePhoneTel()}" class="flex items-center gap-2 text-sm font-semibold text-primary-deep whitespace-nowrap">${icon('phone', 'h-4 w-4')} ${sitePhoneDisplay()}</a>
           <a href="sda-properties.html" class="inline-flex items-center justify-center rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground shadow-elegant hover:opacity-95 transition whitespace-nowrap">Find a Home</a>
         </div>
-        <button type="button" id="mobile-menu-btn" class="xl:hidden p-2 rounded-md text-foreground shrink-0" aria-label="Toggle menu" aria-expanded="false">${icon('menu')}</button>
+        <button type="button" id="mobile-menu-btn" class="xl:hidden p-2 rounded-md text-foreground shrink-0" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">${icon('menu')}</button>
       </div>
-      <div id="mobile-menu" class="xl:hidden hidden mobile-nav-panel">
-        <div class="container-x py-4 flex flex-col gap-1">
-          <a href="${sitePhoneTel()}" class="mobile-nav-link flex items-center gap-2 px-3 py-3 text-base font-semibold rounded-md bg-secondary text-primary">${icon('phone', 'h-5 w-5')} ${sitePhoneDisplay()}</a>
-          ${mobileLinks}
-          <a href="sda-properties.html" class="mt-2 inline-flex items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-bold text-accent-foreground">Find a Home</a>
-          <a href="contact.html" class="inline-flex items-center justify-center rounded-full border border-border px-5 py-3 text-sm font-bold text-primary">Enquire Now</a>
-        </div>
+    </header>
+    <div id="mobile-menu-backdrop" class="mobile-nav-backdrop xl:hidden hidden" aria-hidden="true"></div>
+    <nav id="mobile-menu" class="mobile-nav-panel xl:hidden hidden" aria-label="Mobile">
+      <div class="container-x py-4 pb-8 flex flex-col gap-1">
+        <a href="${sitePhoneTel()}" class="mobile-nav-link flex items-center gap-2 px-3 py-3 text-base font-semibold rounded-md bg-secondary text-primary">${icon('phone', 'h-5 w-5')} ${sitePhoneDisplay()}</a>
+        ${mobileLinks}
+        <a href="sda-properties.html" class="mt-2 inline-flex items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-bold text-accent-foreground">Find a Home</a>
+        <a href="contact.html" class="inline-flex items-center justify-center rounded-full border border-border px-5 py-3 text-sm font-bold text-primary">Enquire Now</a>
       </div>
-    </header>`;
+    </nav>`;
 }
 
 function renderFooter() {
@@ -148,24 +152,41 @@ function renderStickyCta() {
 function closeMobileMenu() {
   const btn = document.getElementById('mobile-menu-btn');
   const menu = document.getElementById('mobile-menu');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
   if (!btn || !menu) return;
   menu.classList.add('hidden');
+  backdrop?.classList.add('hidden');
+  backdrop?.setAttribute('aria-hidden', 'true');
   btn.setAttribute('aria-expanded', 'false');
   btn.innerHTML = icon('menu');
+  document.body.classList.remove('mobile-nav-open');
   document.body.style.overflow = '';
+}
+
+function openMobileMenu() {
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
+  if (!btn || !menu) return;
+  menu.classList.remove('hidden');
+  backdrop?.classList.remove('hidden');
+  backdrop?.setAttribute('aria-hidden', 'false');
+  btn.setAttribute('aria-expanded', 'true');
+  btn.innerHTML = icon('x');
+  document.body.classList.add('mobile-nav-open');
+  document.body.style.overflow = 'hidden';
 }
 
 function initMobileMenu() {
   const btn = document.getElementById('mobile-menu-btn');
   const menu = document.getElementById('mobile-menu');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
   if (!btn || !menu) return;
   btn.addEventListener('click', () => {
-    const open = !menu.classList.contains('hidden');
-    menu.classList.toggle('hidden', open);
-    btn.setAttribute('aria-expanded', String(!open));
-    btn.innerHTML = open ? icon('menu') : icon('x');
-    document.body.style.overflow = open ? '' : 'hidden';
+    if (menu.classList.contains('hidden')) openMobileMenu();
+    else closeMobileMenu();
   });
+  backdrop?.addEventListener('click', () => closeMobileMenu());
   menu.querySelectorAll('a').forEach((a) => {
     a.addEventListener('click', () => closeMobileMenu());
   });
@@ -267,20 +288,20 @@ function renderFaqSections() {
   const faqImagesBySlug = {
     home: ['assets/sda-hero.jpg', 'assets/lifestyle-participant.jpg', 'assets/sda-interior.jpg'],
     about: ['assets/sda-interior.jpg', 'assets/lifestyle-community.jpg', 'assets/sda-bathroom.jpg'],
-    contact: ['assets/lifestyle-support.jpg', 'assets/sda-interior.jpg', 'assets/lifestyle-community.jpg'],
-    'support-coordinators': ['assets/lifestyle-support.jpg', 'assets/prop-horizon.jpg', 'assets/prop-parkview.jpg'],
+    contact: ['assets/lifestyle-support.jpg', 'assets/property-kitchen.jpg', 'assets/lifestyle-community.jpg'],
+    'support-coordinators': ['assets/lifestyle-support.jpg', 'assets/property-exterior.jpg', 'assets/property-bedroom.jpg'],
     participants: ['assets/lifestyle-participant.jpg', 'assets/lifestyle-smarthome.jpg', 'assets/sda-bathroom.jpg'],
     'families-carers': ['assets/lifestyle-community.jpg', 'assets/property-living.jpg', 'assets/lifestyle-support.jpg'],
     eligibility: ['assets/sda-bathroom.jpg', 'assets/property-bedroom.jpg', 'assets/sda-interior.jpg'],
     'sda-explained': ['assets/sda-hero.jpg', 'assets/property-kitchen.jpg', 'assets/property-living.jpg'],
-    'sda-housing': ['assets/sda-interior.jpg', 'assets/prop-horizon.jpg', 'assets/prop-coastal.jpg'],
-    'sda-properties': ['assets/prop-parkview.jpg', 'assets/prop-sunrise.jpg', 'assets/property-kitchen.jpg'],
+    'sda-housing': ['assets/sda-interior.jpg', 'assets/property-bedroom.jpg', 'assets/property-exterior.jpg'],
+    'sda-properties': ['assets/property-exterior.jpg', 'assets/property-kitchen.jpg', 'assets/property-living.jpg'],
     resources: ['assets/property-floorplan.jpg', 'assets/sda-bathroom.jpg', 'assets/lifestyle-smarthome.jpg'],
-    locations: ['assets/prop-horizon.jpg', 'assets/prop-riverside.jpg', 'assets/prop-banksia.jpg'],
-    news: ['assets/sda-hero.jpg', 'assets/prop-coastal.jpg', 'assets/lifestyle-participant.jpg'],
+    locations: ['assets/property-exterior.jpg', 'assets/property-living.jpg', 'assets/property-kitchen.jpg'],
+    news: ['assets/property-exterior.jpg', 'assets/property-bedroom.jpg', 'assets/lifestyle-participant.jpg'],
     'our-impact': ['assets/lifestyle-community.jpg', 'assets/sda-interior.jpg', 'assets/lifestyle-participant.jpg'],
     'our-process': ['assets/lifestyle-smarthome.jpg', 'assets/property-bedroom.jpg', 'assets/sda-bathroom.jpg'],
-    'for-providers': ['assets/lifestyle-support.jpg', 'assets/prop-riverside.jpg', 'assets/lifestyle-community.jpg'],
+    'for-providers': ['assets/lifestyle-support.jpg', 'assets/property-living.jpg', 'assets/lifestyle-community.jpg'],
     property: ['assets/property-living.jpg', 'assets/property-kitchen.jpg', 'assets/property-bedroom.jpg'],
   };
   const defaultFaqImages = ['assets/sda-hero.jpg', 'assets/sda-interior.jpg', 'assets/lifestyle-participant.jpg'];

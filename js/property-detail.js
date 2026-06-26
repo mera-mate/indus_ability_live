@@ -10,6 +10,7 @@ function initPropertyDetail() {
 
   let active = 0;
   const heroImg = document.getElementById('hero-img');
+  const heroVideo = document.getElementById('hero-video');
   const thumbs = document.getElementById('gallery-thumbs');
   const prevBtn = document.getElementById('gallery-prev');
   const nextBtn = document.getElementById('gallery-next');
@@ -17,9 +18,25 @@ function initPropertyDetail() {
   const setActive = (i) => {
     active = (i + p.gallery.length) % p.gallery.length;
     const g = p.gallery[active];
-    if (heroImg) {
-      heroImg.src = g.src;
-      heroImg.alt = g.alt;
+    if (g.type === 'video') {
+      if (heroImg) heroImg.classList.add('hidden');
+      if (heroVideo) {
+        heroVideo.classList.remove('hidden');
+        if (heroVideo.getAttribute('src') !== g.src) heroVideo.src = g.src;
+        if (g.poster) heroVideo.poster = g.poster;
+        heroVideo.setAttribute('aria-label', g.alt || 'Property video tour');
+        heroVideo.play().catch(() => {});
+      }
+    } else {
+      if (heroVideo) {
+        heroVideo.pause();
+        heroVideo.classList.add('hidden');
+      }
+      if (heroImg) {
+        heroImg.classList.remove('hidden');
+        heroImg.src = g.src;
+        heroImg.alt = g.alt;
+      }
     }
     thumbs?.querySelectorAll('button').forEach((b, idx) => {
       b.classList.toggle('ring-accent', idx === active);
@@ -40,10 +57,11 @@ function initPropertyDetail() {
   const renderZone = () => {
     const z = zones[activeZone];
     const image = p.gallery[z.imageIndex] ?? p.gallery[0];
+    const imageSrc = image.type === 'video' ? (image.poster || image.src) : image.src;
     if (!zonePanel) return;
     zonePanel.innerHTML = `
       <div class="relative aspect-[16/10] bg-surface">
-        <img src="${image.src}" alt="${z.label} at ${p.name}" class="w-full h-full object-cover" loading="lazy" />
+        <img src="${imageSrc}" alt="${z.label} at ${p.name}" class="w-full h-full object-cover" loading="lazy" />
         <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/55 backdrop-blur px-3 py-1.5 text-xs font-bold text-white">${z.label}</div>
         <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 text-white">
           <p class="text-sm bg-black/55 backdrop-blur px-3 py-1.5 rounded-full">${image.caption}</p>
@@ -88,17 +106,20 @@ function initPropertyDetail() {
   setText('prop-name', p.name);
   setText('prop-status', p.status);
   setText('prop-category', p.category);
-  setText('prop-address', `${p.suburb}, ${p.state} ${p.postcode}`);
+  setText('prop-address', p.address ? `${p.address}, ${p.suburb}, ${p.state} ${p.postcode}` : `${p.suburb}, ${p.state} ${p.postcode}`);
   setText('prop-beds-type', `${p.bedrooms} Bed · ${p.buildType}`);
   setText('prop-available', `Available ${p.available}`);
 
   const related = properties.filter((x) => x.slug !== p.slug).slice(0, 3);
   const relatedEl = document.getElementById('related-properties');
   if (relatedEl) {
-    relatedEl.innerHTML = related.map((r) => `
+    relatedEl.innerHTML = related.map((r) => {
+      const thumbItem = r.gallery.find((g) => g.type !== 'video') || r.gallery[0];
+      const thumbSrc = thumbItem.type === 'video' ? thumbItem.poster : thumbItem.src;
+      return `
       <a href="property-${r.slug}.html" class="group rounded-2xl border border-border bg-card overflow-hidden block">
         <div class="relative aspect-[4/3] overflow-hidden">
-          <img src="${r.gallery[0].src}" alt="${r.gallery[0].alt}" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition" />
+          <img src="${thumbSrc}" alt="${thumbItem.alt}" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition" />
           <span class="absolute top-3 left-3 rounded-full bg-accent text-accent-foreground px-3 py-1 text-xs font-bold">${r.status}</span>
         </div>
         <div class="p-5">
@@ -106,11 +127,17 @@ function initPropertyDetail() {
           <h3 class="mt-1 font-bold group-hover:text-primary transition">${r.name}</h3>
           <p class="text-sm text-muted-foreground inline-flex items-center gap-1 mt-1">${icon('mapPin', 'h-3.5 w-3.5')} ${r.suburb}, ${r.state}</p>
         </div>
-      </a>`).join('');
+      </a>`;
+    }).join('');
   }
 
   const mapFrame = document.getElementById('map-frame');
-  if (mapFrame) mapFrame.src = `https://www.google.com/maps?q=${encodeURIComponent(`${p.suburb} ${p.state} ${p.postcode} Australia`)}&output=embed`;
+  if (mapFrame) {
+    const mapQuery = p.address
+      ? `${p.address}, ${p.suburb} ${p.state} ${p.postcode} Australia`
+      : `${p.suburb} ${p.state} ${p.postcode} Australia`;
+    mapFrame.src = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`;
+  }
 
   const descEl = document.getElementById('prop-description');
   if (descEl) descEl.innerHTML = p.description.map((para) => `<p>${para}</p>`).join('');
@@ -147,7 +174,7 @@ function initPropertyDetail() {
   ['bedrooms', 'bathrooms', 'parking', 'residents'].forEach((k) => setText(`stat-${k}`, String(p[k])));
   const quickInfo = document.getElementById('quick-info');
   if (quickInfo) {
-    const rows = [['Property', p.name], ['Location', `${p.suburb}, ${p.state}`], ['Category', p.category], ['Build Type', p.buildType], ['Status', p.status], ['Available', p.available], ['Bedrooms', p.bedrooms], ['Bathrooms', p.bathrooms], ['Parking', p.parking], ['Residents', p.residents]];
+    const rows = [['Property', p.name], ['Location', p.address ? `${p.address}, ${p.suburb}, ${p.state} ${p.postcode}` : `${p.suburb}, ${p.state}`], ['Category', p.category], ['Build Type', p.buildType], ['Status', p.status], ['Available', p.available], ['Bedrooms', p.bedrooms], ['Bathrooms', p.bathrooms], ['Parking', p.parking], ['Residents', p.residents]];
     quickInfo.innerHTML = rows.map(([k, v]) => `<div class="flex justify-between py-2"><dt class="text-muted-foreground">${k}</dt><dd class="font-semibold text-right">${v}</dd></div>`).join('');
   }
 
@@ -161,17 +188,22 @@ function initPropertyDetail() {
       propField.name = 'property';
       enquiryForm.appendChild(propField);
     }
-    propField.value = `${p.name} — ${p.suburb}, ${p.state}`;
+    propField.value = p.address ? `${p.name} — ${p.address}, ${p.suburb}, ${p.state}` : `${p.name} — ${p.suburb}, ${p.state}`;
   }
 
   if (thumbs) {
-    thumbs.innerHTML = p.gallery.map((g, i) => `
-      <button type="button" aria-label="Show photo ${i + 1}" class="h-12 w-16 overflow-hidden rounded-md ring-2 transition ${i === 0 ? 'ring-accent' : 'ring-white/40 hover:ring-white'}">
-        <img src="${g.src}" alt="" class="h-full w-full object-cover" loading="lazy" />
-      </button>`).join('');
+    thumbs.innerHTML = p.gallery.map((g, i) => {
+      const thumbSrc = g.type === 'video' ? (g.poster || g.src) : g.src;
+      const playBadge = g.type === 'video' ? '<span class="absolute inset-0 grid place-items-center bg-black/35 text-white text-[10px] font-bold">▶</span>' : '';
+      return `
+      <button type="button" aria-label="Show ${g.type === 'video' ? 'video' : 'photo'} ${i + 1}" class="relative h-12 w-16 overflow-hidden rounded-md ring-2 transition ${i === 0 ? 'ring-accent' : 'ring-white/40 hover:ring-white'}">
+        <img src="${thumbSrc}" alt="" class="h-full w-full object-cover" loading="lazy" />
+        ${playBadge}
+      </button>`;
+    }).join('');
     thumbs.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => setActive(i)));
   }
-  if (heroImg && p.gallery[0]) { heroImg.src = p.gallery[0].src; heroImg.alt = p.gallery[0].alt; }
+  if (p.gallery[0]) setActive(0);
 }
 
 function buildAccessZones(p) {
