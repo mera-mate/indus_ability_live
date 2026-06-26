@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://indusability.com.au/sitemap.xml

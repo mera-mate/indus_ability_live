@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found — Indus Ability</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Poppins', 'system-ui', 'sans-serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            background: '#F8FAFC', foreground: '#1E293B', primary: { DEFAULT: '#0F4C81', foreground: '#FFFFFF' },
+            muted: { foreground: '#64748B' }, border: '#E2E8F0',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/seo-config.js" defer></script>
+  <script src="js/seo.js" defer></script>
+  <script src="js/seo-onpage.js" defer></script>
+  <script src="js/enrich-content.js" defer></script>
+  <script src="js/faqs-data.js" defer></script>
+  <script src="js/chat-assistant.js" defer></script>
+    <script src="js/site-config.js" defer></script>
+  <script src="js/form-handler.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="min-h-screen bg-background">
+  <div id="site-header"></div>
+  <main class="relative flex min-h-[70vh] items-center justify-center px-4 overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <img src="assets/sda-hero.jpg" alt="" class="w-full h-full object-cover opacity-20" aria-hidden="true" />
+      <div class="absolute inset-0 bg-background/80"></div>
+    </div>
+    <div class="max-w-md text-center reveal">
+      <h1 class="text-7xl font-bold text-foreground">404</h1>
+      <h2 class="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+      <p class="mt-2 text-sm text-muted-foreground">The page you're looking for doesn't exist or has been moved.</p>
+      <div class="mt-6">
+        <a href="index.html" class="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">Go home</a>
+      </div>
+    </div>
+    <div id="enriched-sections"></div>
+    <div data-faq="home"></div>
+  </main>
+  <div id="site-footer"></div>
+  <div id="sticky-cta"></div>
+</body>
+</html>
+

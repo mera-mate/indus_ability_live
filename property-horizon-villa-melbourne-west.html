@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SDA Property — Indus Ability</title>
+  <link rel="icon" href="./assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Poppins', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            background: '#F8FAFC',
+            foreground: '#1E293B',
+            surface: '#EEF3F9',
+            card: '#FFFFFF',
+            primary: { DEFAULT: '#0F4C81', foreground: '#FFFFFF', deep: '#0A3760' },
+            secondary: { DEFAULT: '#E6EEF6', foreground: '#0F4C81' },
+            muted: { DEFAULT: '#F1F5F9', foreground: '#64748B' },
+            accent: { DEFAULT: '#F6A623', foreground: '#1E293B' },
+            teal: { DEFAULT: '#3AB7A5', foreground: '#06302B' },
+            destructive: { DEFAULT: '#DC2626', foreground: '#FFFFFF' },
+            border: '#E2E8F0',
+            input: '#E2E8F0',
+            ring: '#0F4C81',
+          },
+          borderRadius: { lg: '0.875rem', xl: 'calc(0.875rem + 4px)', '2xl': 'calc(0.875rem + 8px)' },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/icons.js" defer></script>
+  <script src="js/seo-config.js" defer></script>
+  <script src="js/seo.js" defer></script>
+  <script src="js/seo-onpage.js" defer></script>
+  <script src="js/enrich-content.js" defer></script>
+  <script src="./js/faqs-data.js" defer></script>
+  <script src="js/chat-assistant.js" defer></script>
+  <script src="./js/properties-data.js" defer></script>
+  <script src="./js/property-detail.js" defer></script>
+    <script src="js/site-config.js" defer></script>
+  <script src="js/form-handler.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</head>
+
+<body class="min-h-screen bg-background" data-property-slug="horizon-villa-melbourne-west">
+  <div id="site-header"></div>
+  <main>
+    <section class="relative isolate">
+      <div class="relative h-[58vh] min-h-[420px] overflow-hidden">
+        <img id="hero-img" src="" alt="" class="absolute inset-0 h-full w-full object-cover" width="1280" height="960" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/40"></div>
+
+        <a href="sda-properties.html" class="absolute top-4 left-4 md:top-6 md:left-6 inline-flex items-center gap-2 rounded-full bg-white/90 backdrop-blur px-4 py-2 text-sm font-bold text-foreground hover:bg-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="m15 18-6-6 6-6"/></svg> Back
+        </a>
+
+        <button type="button" id="gallery-prev" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-full bg-white/85 text-foreground hover:bg-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" id="gallery-next" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-full bg-white/85 text-foreground hover:bg-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <div id="gallery-thumbs" class="absolute left-1/2 top-4 -translate-x-1/2 hidden md:flex items-center gap-2"></div>
+
+        <div class="absolute inset-x-0 bottom-0">
+          <div class="container-x pb-8 md:pb-10 flex flex-wrap items-end justify-between gap-6 text-white">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="prop-status" class="rounded-full bg-accent text-accent-foreground px-3 py-1 text-xs font-bold"></span>
+                <span id="prop-category" class="rounded-full bg-white/15 backdrop-blur px-3 py-1 text-xs font-bold uppercase tracking-wide"></span>
+              </div>
+              <h1 id="prop-name" class="mt-3 text-3xl md:text-5xl font-bold leading-tight"></h1>
+              <p class="mt-2 inline-flex items-center gap-1 text-white/85 text-sm md:text-base">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="prop-address"></span>
+              </p>
+            </div>
+            <div class="text-right">
+              <div class="text-xs uppercase tracking-[0.18em] text-white/70">Funded under NDIS SDA</div>
+              <div id="prop-beds-type" class="mt-1 text-2xl md:text-3xl font-bold"></div>
+              <div id="prop-available" class="text-sm text-white/80"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="sticky top-0 z-30 bg-background/90 backdrop-blur border-b border-border">
+      <div class="container-x flex flex-wrap items-center gap-2 py-3 text-sm">
+        <a href="#about" class="rounded-full border border-border px-3 py-1.5 font-medium text-muted-foreground hover:text-primary hover:border-primary/40">About Property</a>
+        <a href="#why-invest" class="rounded-full border border-border px-3 py-1.5 font-medium text-muted-foreground hover:text-primary hover:border-primary/40">Why Invest</a>
+        <a href="#amenities" class="rounded-full border border-border px-3 py-1.5 font-medium text-muted-foreground hover:text-primary hover:border-primary/40">Amenities</a>
+        <a href="#highlights" class="rounded-full border border-border px-3 py-1.5 font-medium text-muted-foreground hover:text-primary hover:border-primary/40">Key Highlights</a>
+        <a href="#location" class="rounded-full border border-border px-3 py-1.5 font-medium text-muted-foreground hover:text-primary hover:border-primary/40">Project Location</a>
+        <a href="#about-provider" class="rounded-full border border-border px-3 py-1.5 font-medium text-muted-foreground hover:text-primary hover:border-primary/40">About Provider</a>
+        <a href="#enquiry" class="ml-auto rounded-full bg-primary text-primary-foreground px-4 py-1.5 font-bold inline-flex items-center gap-2">
+          Enquire <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </nav>
+
+    <section class="py-10 md:py-14">
+      <div class="container-x grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="rounded-xl border border-border bg-card p-4 flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-primary"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+              <div>
+                <div class="text-xs text-muted-foreground">Bedrooms</div>
+                <div id="stat-bedrooms" class="font-bold text-lg"></div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-border bg-card p-4 flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-primary"><path d="M10 4 8 6"/><path d="M17 19v2"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+              <div>
+                <div class="text-xs text-muted-foreground">Bathrooms</div>
+                <div id="stat-bathrooms" class="font-bold text-lg"></div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-border bg-card p-4 flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-primary"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              <div>
+                <div class="text-xs text-muted-foreground">Parking</div>
+                <div id="stat-parking" class="font-bold text-lg"></div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-border bg-card p-4 flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-primary"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <div>
+                <div class="text-xs text-muted-foreground">Residents</div>
+                <div id="stat-residents" class="font-bold text-lg"></div>
+              </div>
+            </div>
+          </div>
+
+          <section id="about" class="rounded-2xl border border-border bg-card p-6 md:p-8">
+            <div class="flex items-center gap-2 border-b border-border pb-4 mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <h2 class="text-xl md:text-2xl font-bold">About Property</h2>
+            </div>
+            <div id="prop-description" class="space-y-4 text-muted-foreground leading-relaxed"></div>
+          </section>
+
+          <section id="why-invest" class="rounded-2xl border border-border bg-card p-6 md:p-8">
+            <div class="flex items-center gap-2 border-b border-border pb-4 mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+              <h2 class="text-xl md:text-2xl font-bold">Why Choose Indus Ability?</h2>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="rounded-xl border border-border bg-background p-5">
+                <div class="h-10 w-10 rounded-lg bg-accent/15 text-primary grid place-items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <h3 class="mt-4 font-bold">Transparent Pricing</h3>
+                <p class="mt-1 text-sm text-muted-foreground">Clear, NDIS-aligned SDA pricing with no hidden charges.</p>
+              </div>
+              <div class="rounded-xl border border-border bg-background p-5">
+                <div class="h-10 w-10 rounded-lg bg-accent/15 text-primary grid place-items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>
+                </div>
+                <h3 class="mt-4 font-bold">Built Around You</h3>
+                <p class="mt-1 text-sm text-muted-foreground">Every home is designed around the resident's category and goals.</p>
+              </div>
+              <div class="rounded-xl border border-border bg-background p-5">
+                <div class="h-10 w-10 rounded-lg bg-accent/15 text-primary grid place-items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3 class="mt-4 font-bold">Expert Guidance</h3>
+                <p class="mt-1 text-sm text-muted-foreground">Our intake team supports you from enquiry through to move-in.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="amenities" class="rounded-2xl border border-border bg-card p-6 md:p-8">
+            <div class="flex items-center gap-2 border-b border-border pb-4 mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+              <h2 class="text-xl md:text-2xl font-bold">Accessibility Amenities</h2>
+            </div>
+            <p class="text-sm text-muted-foreground">SDA accessibility features included or available on request at this home — see Key Highlights and Accessibility Features below for full detail.</p>
+          </section>
+
+          <section id="highlights" class="rounded-2xl border border-border bg-card p-6 md:p-8">
+            <div class="flex items-center gap-2 border-b border-border pb-4 mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              <h2 class="text-xl md:text-2xl font-bold">Key Highlights</h2>
+            </div>
+            <div id="prop-highlights" class="grid sm:grid-cols-2 gap-3"></div>
+          </section>
+
+          <section class="rounded-2xl border border-border bg-card p-6 md:p-8">
+            <div class="flex items-center gap-2 border-b border-border pb-4 mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>
+              <h2 class="text-xl md:text-2xl font-bold">Accessibility Features</h2>
+            </div>
+            <div id="prop-accessibility" class="space-y-4"></div>
+          </section>
+
+          <section id="location" class="rounded-2xl border border-border bg-card p-6 md:p-8">
+            <div class="flex items-center gap-2 border-b border-border pb-4 mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <h2 class="text-xl md:text-2xl font-bold">Project Location</h2>
+            </div>
+            <ul id="prop-location" class="grid sm:grid-cols-2 gap-x-6 gap-y-2"></ul>
+            <div class="mt-6 rounded-xl overflow-hidden border border-border">
+              <iframe id="map-frame" title="Property location map" src="" class="w-full h-72" loading="lazy"></iframe>
+            </div>
+            <h3 class="mt-6 font-bold">Nearby</h3>
+            <div id="prop-nearby" class="mt-3 grid sm:grid-cols-2 gap-2"></div>
+          </section>
+
+          <section id="about-provider" class="rounded-2xl border border-border bg-card p-6 md:p-8">
+            <div class="flex items-center gap-2 border-b border-border pb-4 mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              <h2 class="text-xl md:text-2xl font-bold">About the Provider</h2>
+            </div>
+            <p class="text-muted-foreground leading-relaxed">
+              This property is delivered by Indus Ability — a registered NDIS Specialist Disability Accommodation provider building purpose-designed homes for participants across Australia. Our team manages design, build, tenancy and ongoing housing support so you can focus on living well.
+            </p>
+            <div class="mt-4 rounded-xl border border-border bg-background p-5">
+              <h3 class="font-bold">SIL &amp; Daily Supports</h3>
+              <p id="prop-sil" class="text-sm text-muted-foreground mt-1"></p>
+              <h3 class="font-bold mt-4">Pricing</h3>
+              <p id="prop-pricing" class="text-sm text-muted-foreground mt-1"></p>
+            </div>
+          </section>
+
+          <section class="rounded-2xl border border-border bg-card p-6 md:p-8">
+            <div class="flex items-center gap-2 border-b border-border pb-4 mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <h2 class="text-xl md:text-2xl font-bold">Floor Plan</h2>
+            </div>
+            <div class="rounded-xl border border-border bg-background overflow-hidden">
+              <img id="prop-floorplan" src="" alt="" class="w-full" loading="lazy" />
+            </div>
+          </section>
+
+          <section class="rounded-2xl border border-border bg-card p-6 md:p-8">
+            <div class="flex items-center gap-2 border-b border-border pb-4 mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>
+              <h2 class="text-xl md:text-2xl font-bold">Accessibility Zone Explorer</h2>
+            </div>
+            <div class="mt-10 grid lg:grid-cols-[1fr_2fr] gap-6">
+              <div class="rounded-3xl border border-border bg-background p-3 lg:p-4">
+                <ul id="zone-tabs" class="grid grid-cols-2 lg:grid-cols-1 gap-2" role="tablist" aria-label="Accessibility zones"></ul>
+              </div>
+              <div id="zone-panel" class="rounded-3xl border border-border bg-background overflow-hidden"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="lg:col-span-1">
+          <div class="lg:sticky lg:top-20 space-y-5">
+            <div id="enquiry" class="rounded-2xl border border-border bg-card overflow-hidden shadow-elegant">
+              <div class="bg-primary text-primary-foreground p-5 text-center">
+                <div class="text-xs uppercase tracking-[0.2em] opacity-80">Enquire</div>
+                <div class="mt-1 text-xl font-bold">On Request</div>
+              </div>
+              <div class="p-5">
+                <form data-form-type="Property Enquiry" data-success="#enquiry-success" class="space-y-3">
+                  <div>
+                    <label class="block text-sm font-medium" for="name">Your Name *</label>
+                    <input id="name" name="name" type="text" required maxlength="255" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium" for="email">Email Address *</label>
+                    <input id="email" name="email" type="email" required maxlength="255" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium" for="phone">Phone Number *</label>
+                    <input id="phone" name="phone" type="tel" required maxlength="255" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium" for="role">I am a</label>
+                    <select id="role" name="role" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+                      <option>Participant</option>
+                      <option>Family / Carer</option>
+                      <option>Support Coordinator</option>
+                      <option>Plan Manager</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium" for="message">Your Message (Optional)</label>
+                    <textarea id="message" name="message" rows="3" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"></textarea>
+                  </div>
+                  <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-accent text-accent-foreground px-5 py-3 text-sm font-bold">
+                    Get Best Match <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                </form>
+                <div id="enquiry-success" class="hidden text-center py-6">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-10 w-10 text-accent mx-auto"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <h3 class="mt-3 font-bold">Thank you</h3>
+                  <p class="mt-2 text-sm text-muted-foreground">Our SDA team will be in touch within one business day.</p>
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-2">
+                  <a href="https://wa.me/61493902505" class="inline-flex items-center justify-center gap-2 rounded-full border border-input bg-background px-4 py-2 text-sm font-bold">WhatsApp</a>
+                  <a href="tel:+61493902505" class="inline-flex items-center justify-center gap-2 rounded-full border border-input bg-background px-4 py-2 text-sm font-bold">Call Now</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-border bg-card p-5">
+              <h3 class="font-bold">Quick Information</h3>
+              <dl id="quick-info" class="mt-3 divide-y divide-border text-sm"></dl>
+            </div>
+
+            <div class="rounded-2xl border border-border bg-card p-5">
+              <h3 class="font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-accent"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg>
+                Book an inspection
+              </h3>
+              <p class="text-sm text-muted-foreground mt-2">In-person or virtual walk-throughs available with our housing team.</p>
+              <a href="contact.html" class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-primary">
+                Request a tour <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+
+            <a href="index.html" class="block rounded-2xl border border-dashed border-border bg-surface p-5 text-sm text-muted-foreground hover:border-primary/40">
+              Download our SDA Guide (PDF)
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bg-surface py-16 md:py-20 border-t border-border">
+      <div class="container-x">
+        <div class="flex items-end justify-between flex-wrap gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold tracking-[0.2em] text-accent">SIMILAR PROPERTIES</span>
+            <h2 class="mt-2 text-2xl md:text-4xl font-bold">More SDA homes you may like</h2>
+          </div>
+          <a href="sda-properties.html" class="text-sm font-bold text-primary inline-flex items-center gap-1">
+            View all properties <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div id="related-properties" class="grid md:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <section class="bg-primary text-primary-foreground py-14">
+      <div class="container-x grid md:grid-cols-2 items-center gap-6">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold">Stay updated on new SDA homes</h2>
+          <p class="opacity-85 mt-2 text-sm">Be first to know about new SDA releases, vacancies and accessibility-led design across Australia.</p>
+        </div>
+        <form class="newsletter-form flex gap-2" onsubmit="return false">
+          <input type="email" required placeholder="Enter your email" aria-label="Email address" class="flex-1 rounded-full bg-white text-foreground px-5 py-3 text-sm focus:outline-none" />
+          <button type="submit" class="rounded-full bg-accent text-accent-foreground px-5 py-3 text-sm font-bold">Subscribe</button>
+        </form>
+      </div>
+    </section>
+    <div id="enriched-sections"></div>
+    <div data-faq="property"></div>
+  </main>
+  <div id="site-footer"></div>
+  <div id="sticky-cta"></div>
+</body>
+</html>
+

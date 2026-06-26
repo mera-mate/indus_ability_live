@@ -1,0 +1,230 @@
+window.SITE_SEO = {
+  name: 'Indus Ability',
+  legalName: 'Indus Ability Pty Ltd',
+  url: 'https://indusability.com.au',
+  logo: 'https://indusability.com.au/assets/logo-header.png',
+  ogImage: 'https://indusability.com.au/assets/sda-hero.jpg',
+  phone: '+61-493-902-505',
+  phoneDisplay: '0493 902 505',
+  email: 'info@indusability.com',
+  abn: '00 000 000 000',
+  description: 'Indus Ability is a registered NDIS Specialist Disability Accommodation (SDA) provider delivering certified, purpose-built accessible homes across Victoria, NSW, Queensland, South Australia and Western Australia.',
+  areaServed: ['Victoria', 'New South Wales', 'Queensland', 'South Australia', 'Western Australia'],
+  sameAs: [
+    'https://www.facebook.com/indusability',
+    'https://www.instagram.com/indusability',
+    'https://www.linkedin.com/company/indusability',
+  ],
+};
+
+window.PAGE_SEO = {
+  'index.html': {
+    title: 'NDIS SDA Provider Australia | Specialist Disability Accommodation — Indus Ability',
+    description: 'Find NDIS Specialist Disability Accommodation (SDA) homes across Australia. Indus Ability is a registered SDA provider offering High Physical Support, Fully Accessible, Robust & Improved Liveability housing. Enquire today.',
+    keywords: 'SDA provider Australia, Specialist Disability Accommodation, NDIS housing, SDA homes Melbourne Sydney Brisbane, disability accommodation NDIS, High Physical Support SDA',
+    focusKeyphrase: 'Specialist Disability Accommodation provider Australia',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }],
+    ogType: 'website',
+  },
+  'about.html': {
+    title: 'About Indus Ability | Registered NDIS SDA Housing Provider Australia',
+    description: 'Indus Ability is an NDIS-registered Specialist Disability Accommodation provider focused exclusively on purpose-built SDA homes. Learn about our team, values and participant-first approach.',
+    keywords: 'about Indus Ability, NDIS SDA provider, disability housing company Australia, SDA specialist team',
+    focusKeyphrase: 'NDIS SDA provider about',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'About Us', url: 'about.html' }],
+  },
+  'contact.html': {
+    title: 'Contact SDA Provider | NDIS Housing Enquiries — Indus Ability',
+    description: 'Contact Indus Ability for Specialist Disability Accommodation enquiries. Call 0493 902 505 or email Info@indusability.com. Response within one business day for participants, families & coordinators.',
+    keywords: 'contact SDA provider, NDIS housing enquiry Australia, SDA referral form, Indus Ability phone number',
+    focusKeyphrase: 'contact SDA provider Australia',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'Contact', url: 'contact.html' }],
+  },
+  'sda-housing.html': {
+    title: 'SDA Housing Australia | NDIS Design Categories & Standards — Indus Ability',
+    description: 'Understand SDA housing in Australia: four NDIS design categories, SDA Design Standard certification, accessibility features and how Indus Ability delivers compliant Specialist Disability Accommodation.',
+    keywords: 'SDA housing Australia, NDIS SDA design standard, accessible disability housing, SDA design categories, purpose-built SDA homes',
+    focusKeyphrase: 'SDA housing Australia',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'SDA Housing', url: 'sda-housing.html' }],
+  },
+  'sda-properties.html': {
+    title: 'SDA Properties for Rent Australia | Browse NDIS Homes — Indus Ability',
+    description: 'Browse Specialist Disability Accommodation properties across VIC, NSW, QLD, SA & WA. High Physical Support, Fully Accessible, Robust and Improved Liveability SDA homes from Indus Ability.',
+    keywords: 'SDA properties Australia, available SDA homes, NDIS housing listings, SDA apartments villas, disability accommodation for rent',
+    focusKeyphrase: 'SDA properties Australia',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'SDA Properties', url: 'sda-properties.html' }],
+  },
+  'sda-explained.html': {
+    title: 'What is SDA? Specialist Disability Accommodation Explained | Indus Ability',
+    description: 'What is Specialist Disability Accommodation (SDA)? Learn who qualifies, how NDIS SDA funding works, the four design categories and the difference between SDA and SIL in plain language.',
+    keywords: 'what is SDA, Specialist Disability Accommodation explained, NDIS SDA funding, SDA vs SIL, SDA design categories',
+    focusKeyphrase: 'what is Specialist Disability Accommodation',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'SDA Explained', url: 'sda-explained.html' }],
+  },
+  'eligibility.html': {
+    title: 'SDA Eligibility Australia | Do I Qualify for NDIS Housing? — Indus Ability',
+    description: 'Check SDA eligibility under the NDIS. Learn who qualifies for Specialist Disability Accommodation funding, required OT evidence, plan reviews and how to get SDA in your NDIS plan.',
+    keywords: 'SDA eligibility Australia, NDIS SDA funding criteria, am I eligible for SDA, OT housing assessment NDIS, SDA plan review',
+    focusKeyphrase: 'SDA eligibility NDIS',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'SDA Eligibility', url: 'eligibility.html' }],
+  },
+  'participants.html': {
+    title: 'SDA for NDIS Participants | Find Your Disability Housing — Indus Ability',
+    description: 'NDIS participants: find a certified Specialist Disability Accommodation home matched to your goals. Eligibility guidance, property tours, housemate matching and move-in support from Indus Ability.',
+    keywords: 'SDA for NDIS participants, find SDA home, participant disability housing, NDIS accommodation matching',
+    focusKeyphrase: 'SDA for NDIS participants',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'For Participants', url: 'participants.html' }],
+  },
+  'support-coordinators.html': {
+    title: 'SDA Referrals for Support Coordinators | Partner with Indus Ability',
+    description: 'Support coordinators: refer NDIS participants to Indus Ability SDA. Fast shortlists, dedicated housing specialists, compliance handled and proven case studies across Australia.',
+    keywords: 'SDA referral support coordinator, NDIS housing referral partner, SDA vacancy alerts, participant SDA placement',
+    focusKeyphrase: 'SDA referral support coordinator',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'Support Coordinators', url: 'support-coordinators.html' }],
+  },
+  'families-carers.html': {
+    title: 'SDA Housing for Families & Carers | NDIS Home Guidance — Indus Ability',
+    description: 'Families and carers: get plain-language Specialist Disability Accommodation support. Transition planning, safety, housemate matching and peace of mind when choosing NDIS SDA housing.',
+    keywords: 'SDA families carers, NDIS housing family guide, disability accommodation transition, choosing SDA provider',
+    focusKeyphrase: 'SDA housing families carers',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'Families & Carers', url: 'families-carers.html' }],
+  },
+  'resources.html': {
+    title: 'SDA Resources & NDIS Housing Guides | Free Articles — Indus Ability',
+    description: 'Free Specialist Disability Accommodation guides, NDIS housing articles and SDA resources for participants, families and support coordinators. Download the Indus Ability SDA starter guide.',
+    keywords: 'SDA resources, NDIS housing guide PDF, disability accommodation articles, SDA explained guide',
+    focusKeyphrase: 'SDA resources guide',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'Resources', url: 'resources.html' }],
+  },
+  'for-providers.html': {
+    title: 'SDA Provider Partnerships | SIL & Allied Health — Indus Ability',
+    description: 'SIL providers and allied health partners: collaborate with Indus Ability on Specialist Disability Accommodation. Referral partnerships, vacancy alerts and NDIS-compliant SDA delivery.',
+    keywords: 'SDA provider partnership, SIL SDA collaboration, NDIS housing referral network, allied health SDA',
+    focusKeyphrase: 'SDA provider partnership',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'For Providers', url: 'for-providers.html' }],
+  },
+  'locations.html': {
+    title: 'SDA Homes by State | VIC, NSW, QLD, SA & WA — Indus Ability',
+    description: 'Indus Ability delivers Specialist Disability Accommodation across Victoria, New South Wales, Queensland, South Australia and Western Australia. Find NDIS SDA homes in your state.',
+    keywords: 'SDA Melbourne, SDA Sydney, SDA Brisbane, SDA Adelaide, SDA Perth, NDIS housing by state Australia',
+    focusKeyphrase: 'SDA locations Australia',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'Locations', url: 'locations.html' }],
+  },
+  'news.html': {
+    title: 'SDA News & NDIS Housing Updates Australia — Indus Ability',
+    description: 'Latest Specialist Disability Accommodation news, NDIS policy updates, new SDA developments and housing insights from Indus Ability across Australia.',
+    keywords: 'SDA news Australia, NDIS housing updates, disability accommodation news, SDA pricing review',
+    focusKeyphrase: 'SDA news Australia',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'News', url: 'news.html' }],
+  },
+  'our-impact.html': {
+    title: 'SDA Impact & Outcomes | Participant Housing Results — Indus Ability',
+    description: 'See Indus Ability SDA impact: participants housed, certified homes delivered and tenant satisfaction across five Australian states. Real outcomes from Specialist Disability Accommodation.',
+    keywords: 'SDA outcomes, NDIS housing impact, disability accommodation results, SDA tenant satisfaction',
+    focusKeyphrase: 'SDA housing outcomes',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'Our Impact', url: 'our-impact.html' }],
+  },
+  'our-process.html': {
+    title: 'SDA Process | Enquiry to Move-In in 6 Steps — Indus Ability',
+    description: 'How Indus Ability delivers SDA from enquiry to move-in: listen, locate, design, build, match and sustain. A clear six-step Specialist Disability Accommodation process for NDIS participants.',
+    keywords: 'SDA process Australia, how to get SDA home, NDIS housing application steps, SDA move-in process',
+    focusKeyphrase: 'SDA housing process',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'Our Process', url: 'our-process.html' }],
+  },
+  'privacy-policy.html': {
+    title: 'Privacy Policy | Indus Ability NDIS SDA Provider Australia',
+    description: 'Indus Ability Privacy Policy. How we collect, use and protect personal information under the Privacy Act 1988, Australian Privacy Principles and NDIS requirements.',
+    keywords: 'privacy policy NDIS SDA, Australian Privacy Principles, Indus Ability privacy',
+    robots: 'index, follow',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'Privacy Policy', url: 'privacy-policy.html' }],
+  },
+  'terms-and-conditions.html': {
+    title: 'Terms & Conditions | Indus Ability Website & SDA Services',
+    description: 'Terms and Conditions for using the Indus Ability website and Specialist Disability Accommodation services. Governed by Australian Consumer Law and Victorian law.',
+    keywords: 'terms conditions SDA provider, Indus Ability legal terms, website terms Australia',
+    robots: 'index, follow',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'Terms & Conditions', url: 'terms-and-conditions.html' }],
+  },
+  '404.html': {
+    title: 'Page Not Found | Indus Ability SDA Provider Australia',
+    description: 'This page could not be found. Browse Specialist Disability Accommodation properties or contact Indus Ability for NDIS housing help across Australia.',
+    robots: 'noindex, follow',
+    breadcrumbs: [{ name: 'Home', url: 'index.html' }, { name: 'Page Not Found', url: '404.html' }],
+  },
+};
+
+window.SEO_CONTENT = {
+  'index.html': {
+    h1: 'NDIS Specialist Disability Accommodation (SDA) Provider <span class="text-accent">Across Australia</span>',
+    heroLead: 'Indus Ability is a registered NDIS SDA provider helping participants, families and support coordinators find purpose-built Specialist Disability Accommodation — certified to the NDIS SDA Design Standard in High Physical Support, Fully Accessible, Robust and Improved Liveability categories.',
+    imageAlts: {
+      'assets/sda-hero.jpg': 'Purpose-built Specialist Disability Accommodation home exterior — Indus Ability SDA provider Australia',
+      'assets/sda-interior.jpg': 'Fully Accessible SDA open-plan living and kitchen — NDIS disability housing interior',
+      'assets/sda-bathroom.jpg': 'Accessible roll-in shower and bathroom in an NDIS SDA home — Indus Ability',
+    },
+  },
+  'about.html': {
+    h1: 'Australia\'s Dedicated <em>NDIS SDA Housing</em> Specialist',
+    heroLead: 'Indus Ability is a registered NDIS Specialist Disability Accommodation provider delivering certified, purpose-built SDA homes — from design and construction through to enrolment, leasing and long-term housing management for participants across Australia.',
+  },
+  'sda-explained.html': {
+    h1: 'What is <em>Specialist Disability Accommodation (SDA)?</em>',
+    heroLead: 'Specialist Disability Accommodation (SDA) is NDIS-funded housing designed for participants with extreme functional impairment or very high support needs. SDA pays for the building — separate from SIL support — so your home and your support provider stay independent.',
+  },
+  'sda-housing.html': {
+    h1: 'SDA Housing Built to the <em>NDIS Design Standard</em>',
+    heroLead: 'Explore how Indus Ability delivers Specialist Disability Accommodation across four NDIS design categories — every home independently certified, located in connected communities and matched to participant support needs.',
+    imageAlts: { 'assets/sda-hero.jpg': 'NDIS SDA housing design categories — purpose-built Specialist Disability Accommodation Australia' },
+  },
+  'sda-properties.html': {
+    h1: 'Browse NDIS <em>SDA Properties</em> Across Australia',
+    heroLead: 'Discover current and upcoming Specialist Disability Accommodation homes from Indus Ability. Filter by SDA design category, state and availability — then register your interest for High Physical Support, Fully Accessible, Robust or Improved Liveability housing.',
+    imageAlts: { 'assets/sda-hero.jpg': 'Browse NDIS SDA properties — Specialist Disability Accommodation listings Australia' },
+  },
+  'eligibility.html': {
+    h1: 'Am I Eligible for <em>NDIS SDA Funding?</em>',
+    heroLead: 'Specialist Disability Accommodation funding is for NDIS participants whose disability-related housing needs cannot be met by standard housing, home modifications or other NDIS supports alone. Here is how eligibility works and what evidence the NDIA requires.',
+  },
+  'participants.html': {
+    h1: 'Find Your <em>SDA Home</em> as an NDIS Participant',
+    heroLead: 'Your Specialist Disability Accommodation should match your goals, support needs and community — not the other way around. Indus Ability helps NDIS participants navigate SDA eligibility, shortlist certified homes and move in with confidence.',
+    imageAlts: { 'assets/sda-hero.jpg': 'NDIS participant finding Specialist Disability Accommodation — Indus Ability SDA provider' },
+  },
+  'support-coordinators.html': {
+    h1: 'Fast, Accurate <em>SDA Referrals</em> for Support Coordinators',
+    heroLead: 'Refer NDIS participants to Indus Ability for Specialist Disability Accommodation with confidence. Our dedicated housing team delivers shortlists within 48 hours, handles compliance and keeps coordinators informed at every step.',
+    imageAlts: { 'assets/sda-hero.jpg': 'SDA referral partner for support coordinators — Indus Ability NDIS housing' },
+  },
+  'families-carers.html': {
+    h1: 'SDA Housing Guidance for <em>Families & Carers</em>',
+    heroLead: 'Choosing Specialist Disability Accommodation for someone you care about is a major decision. Indus Ability gives families and carers plain-language guidance on SDA funding, design categories, safety and transition — without pressure or jargon.',
+  },
+  'contact.html': {
+    h1: 'Contact Our <em>SDA Housing</em> Specialists',
+    heroLead: 'Whether you are an NDIS participant, family member, support coordinator or allied health professional — our Specialist Disability Accommodation team responds within one business day. No obligation, no pressure.',
+  },
+  'resources.html': {
+    h1: 'SDA Guides, NDIS Insights &amp; <span class="text-accent">Practical Tools</span>',
+    heroLead: 'Plain-language Specialist Disability Accommodation resources for participants, families, support coordinators and allied health partners — written by Indus Ability housing specialists, not marketers.',
+  },
+  'locations.html': {
+    h1: 'NDIS SDA Homes Across <em>Five Australian States</em>',
+    heroLead: 'Indus Ability delivers Specialist Disability Accommodation in Victoria, New South Wales, Queensland, South Australia and Western Australia — with purpose-built SDA homes in well-connected, amenable suburbs.',
+  },
+  'for-providers.html': {
+    h1: 'Partner with an <em>NDIS SDA Specialist</em>',
+    heroLead: 'SIL providers, plan managers and allied health professionals — partner with Indus Ability for Specialist Disability Accommodation referrals, vacancy alerts and participant-centred housing outcomes.',
+  },
+  'our-process.html': {
+    h1: 'From SDA Enquiry to <em>Move-In</em> — Our Process',
+    heroLead: 'Indus Ability follows a proven six-step Specialist Disability Accommodation process: listen, locate, design, build, match and sustain — keeping participants, families and support coordinators informed at every stage.',
+  },
+  'our-impact.html': {
+    h1: 'Real SDA Outcomes for <em>Real People</em>',
+    heroLead: 'Specialist Disability Accommodation is measured in lives changed — not just buildings completed. See how Indus Ability participants gain independence, stability and community connection through certified NDIS SDA homes.',
+  },
+  'news.html': {
+    h1: 'SDA News & <em>NDIS Housing</em> Updates',
+    heroLead: 'Stay informed on Specialist Disability Accommodation developments, NDIS policy changes, new Indus Ability projects and practical housing insights for participants and professionals across Australia.',
+  },
+};
